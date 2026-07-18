@@ -1,0 +1,175 @@
+.receipt-shell {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.receipt-actions {
+  width: min(100%, 360px);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.receipt-print {
+  width: 80mm;
+  min-height: 120mm;
+  padding: 8mm 5mm;
+  background: #fff;
+  color: #111;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+}
+
+.receipt-print p,
+.receipt-print h1 {
+  margin: 0;
+}
+
+.receipt-print__header {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.receipt-print__header > strong {
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.receipt-print__header h1 {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.receipt-print__divider {
+  margin: 7px 0;
+  border-top: 1px dashed #111;
+}
+
+.receipt-print__document {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.receipt-print__document strong {
+  font-size: 12px;
+}
+
+.receipt-print__document span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.receipt-print__meta,
+.receipt-print__customer,
+.receipt-print__totals,
+.receipt-print__payments {
+  display: grid;
+  gap: 3px;
+}
+
+.receipt-print__meta p,
+.receipt-print__customer p,
+.receipt-print__totals p,
+.receipt-print__payments p {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.receipt-print__customer p {
+  align-items: flex-start;
+}
+
+.receipt-print__customer strong {
+  max-width: 62%;
+  text-align: right;
+}
+
+.receipt-print__item {
+  display: grid;
+  grid-template-columns: 30px 1fr 62px;
+  gap: 5px;
+  align-items: start;
+  margin-bottom: 5px;
+}
+
+.receipt-print__item > span:last-child {
+  text-align: right;
+}
+
+.receipt-print__item > div {
+  display: grid;
+}
+
+.receipt-print__item small {
+  font-size: 8px;
+}
+
+.receipt-print__item--head {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #111;
+  font-weight: 700;
+}
+
+.receipt-print__total {
+  margin-top: 4px !important;
+  padding-top: 4px;
+  border-top: 1px solid #111;
+  font-size: 13px;
+}
+
+.receipt-print__payments > strong {
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.receipt-print__footer {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.receipt-print__warning {
+  margin-top: 6px !important;
+  padding: 5px;
+  border: 1px solid #111;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .receipt-print,
+  .receipt-print * {
+    visibility: visible !important;
+  }
+
+  .receipt-print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 80mm;
+    min-height: auto;
+    padding: 3mm;
+    box-shadow: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}

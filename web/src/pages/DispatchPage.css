@@ -1,0 +1,114 @@
+.dispatch-tabs { flex: 1; }
+
+.dispatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.dispatch-card {
+  overflow: hidden;
+  border: 1px solid #e4e7ec;
+  border-top: 5px solid #12b76a;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.dispatch-card--dispatched {
+  border-top-color: #2e90fa;
+}
+
+.dispatch-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.dispatch-card > header span {
+  color: #c81e1e;
+  font-size: 8px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.dispatch-card h2 {
+  margin: 5px 0 3px;
+  font-size: 22px;
+}
+
+.dispatch-card > header p {
+  margin: 0;
+  color: #667085;
+  font-size: 9px;
+}
+
+.dispatch-card__time {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  color: #067647;
+}
+
+.dispatch-card__time strong { font-size: 17px; }
+.dispatch-card__time span { color: #98a2b3 !important; font-size: 7px !important; text-transform: none !important; }
+
+.dispatch-card__waiter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  background: #eff8ff;
+  color: #175cd3;
+}
+
+.dispatch-card__waiter > div { display: grid; gap: 2px; }
+.dispatch-card__waiter span { font-size: 8px; }
+.dispatch-card__waiter strong { font-size: 10px; }
+
+.dispatch-card__items {
+  display: grid;
+  gap: 8px;
+  padding: 14px 15px;
+}
+
+.dispatch-card__items > div {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.dispatch-card__items > div > span { font-size: 15px; font-weight: 900; }
+.dispatch-card__items > div > div { display: grid; gap: 3px; }
+.dispatch-card__items strong { font-size: 11px; }
+.dispatch-card__items small { color: #b54708; font-size: 8px; font-weight: 700; }
+
+.dispatch-card > footer {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #eaecf0;
+  background: #fcfcfd;
+}
+
+.dispatch-card__waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #175cd3;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .dispatch-grid { grid-template-columns: 1fr; }
+}
